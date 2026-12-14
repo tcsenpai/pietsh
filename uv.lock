@@ -1,0 +1,19 @@
+version = 1
+revision = 3
+requires-python = ">=3.11"
+
+[[package]]
+name = "pietlib"
+version = "0.5.0"
+source = { git = "https://github.com/tcsenpai/pietlib.git?rev=v0.5.0#a3c57c65689fc688a2fa530c31b558fdb7c36006" }
+
+[[package]]
+name = "pietsh"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "pietlib" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pietlib", git = "https://github.com/tcsenpai/pietlib.git?rev=v0.5.0" }]

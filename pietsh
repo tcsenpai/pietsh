@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PAINTING="${PIETSH_PNG:-$SCRIPT_DIR/pietsh_art.png}"
+
+if [ -x "$SCRIPT_DIR/.venv/bin/piet-host" ]; then
+  exec "$SCRIPT_DIR/.venv/bin/piet-host" "$PAINTING"
+elif command -v piet-host >/dev/null 2>&1; then
+  exec piet-host "$PAINTING"
+elif command -v uv >/dev/null 2>&1; then
+  exec uv run --project "$SCRIPT_DIR" piet-host "$PAINTING"
+else
+  exec python3 -c "import sys; from pietlib.host import main; raise SystemExit(main(sys.argv[1:]))" "$PAINTING"
+fi
